@@ -111,13 +111,10 @@ qwen 3.8则负责写react代码
 可以用下面的命令做基础检查：
 
 ```bash
-codex --version
-claude --version
-node --version
-ffmpeg -version
-ffprobe -version
-jq --version
+bash scripts/check-env.sh
 ```
+
+该检查不会调用模型或产生 API 费用。
 
 ## 快速开始
 
@@ -195,3 +192,7 @@ bash auto-test/run.sh
 - 每个镜头必须完整覆盖字幕时间轴，镜头时长总和应等于字幕总时长。
 - 若某个镜头失败，优先查看对应目录下的 `stderr.log`、`stream.jsonl` 和 `user.log`。
 - 如果视频规格不一致，应先统一转码后再拼接。
+
+## 参与贡献
+
+欢迎提交 Issue 和 Pull Request。开发环境、测试方式和项目约束请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。

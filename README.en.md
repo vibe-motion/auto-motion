@@ -111,13 +111,10 @@ Install and sign in to the following tools first:
 Run these checks before starting:
 
 ```bash
-codex --version
-claude --version
-node --version
-ffmpeg -version
-ffprobe -version
-jq --version
+bash scripts/check-env.sh
 ```
+
+This check does not invoke any model or incur API usage.
 
 ## Quick Start
 
@@ -195,3 +192,7 @@ Test artifacts are written to `auto-test/.tmp/`, which is ignored by Git.
 - Scenes must continuously cover the subtitle timeline, and the sum of scene durations should match the transcript duration.
 - If a scene fails, inspect its `stderr.log`, `stream.jsonl`, and `user.log` first.
 - If scene video specs differ, normalize them before stitching.
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, testing guidance, and project constraints.
