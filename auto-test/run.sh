@@ -20,6 +20,7 @@ require_command claude
 require_command jq
 require_command ffmpeg
 require_command ffprobe
+require_command node
 
 rm -rf "$TEST_DIR" "$LOG_DIR"
 mkdir -p "$TEST_DIR" "$LOG_DIR"
@@ -28,6 +29,7 @@ cp "$ROOT_DIR/PROMPT.md" "$TEST_DIR/PROMPT.md"
 cp -R "$ROOT_DIR/exampleFolder" "$TEST_DIR/exampleFolder"
 cp "$ROOT_DIR/auto-test/transcription.srt" "$TEST_DIR/transcription.srt"
 cp "$ROOT_DIR/auto-test/validate.sh" "$TEST_DIR/validate.sh"
+cp "$ROOT_DIR/auto-test/validate.mjs" "$TEST_DIR/validate.mjs"
 chmod +x "$TEST_DIR/exampleFolder/run-claude-ai.sh" "$TEST_DIR/validate.sh"
 
 cat >>"$PROMPT_FILE" <<'PROMPT_APPEND'

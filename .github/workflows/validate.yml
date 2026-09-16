@@ -1,0 +1,13 @@
+name: Offline validation
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: node --test auto-test/validate.test.mjs
+      - run: bash -n auto-test/run.sh auto-test/validate.sh
