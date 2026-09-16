@@ -165,6 +165,17 @@ open final.mp4
 
 ## 测试
 
+无需调用模型的验收回归测试（需要 Node.js 22+、FFmpeg、FFprobe）：
+
+```bash
+node --test auto-test/validate.test.mjs
+bash auto-test/validate.sh /path/to/generated-workspace
+```
+
+验收读取工作区的 `transcription.srt` 和 `scenes.json`，检查所有镜头的进度日志、1080x1440 / 30fps / 无音轨规格、各镜头时长及最终成片时长。`scenes.json` 是有序数组，每项包含连续编号 `id`（从 `scene-001` 开始）和原始字幕时间轴上的整数 `startMs`、`endMs`；区间必须连续覆盖字幕总跨度，包括空白。视频时长容差为两帧加 1ms，最终成片也使用同一容差，避免逐镜头误差累积。没有清单的历史单镜头工作区仍可验收。
+
+字幕支持 UTF-8 BOM、CRLF 和多行正文；空字幕、错误时间戳及重叠/倒序字幕会明确报错。时长验收不能证明画面语义正确或拼接顺序正确，仍需人工观看成片。
+
 运行内置端到端测试：
 
 ```bash

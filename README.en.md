@@ -4,6 +4,14 @@
 
 # auto-motion
 
+## Offline multi-scene validation
+
+Run `node --test auto-test/validate.test.mjs` for regression tests with real FFmpeg fixtures and no model calls (Node.js 22+, FFmpeg and FFprobe required). Run `bash auto-test/validate.sh /path/to/workspace` to validate generated output.
+
+The validator reads `transcription.srt` and `scenes.json`. The latter is an ordered array of objects such as `{"id":"scene-001","startMs":2100,"endMs":3600}`. IDs must be consecutive; integer millisecond intervals use the original SRT timeline and must cover its entire span, including gaps. Every scene's progress messages, 1080x1440 resolution, 30fps, silence and duration are checked, as are the final duration and scene-duration sum. Duration tolerance is two frames plus 1ms, including for the final output. Legacy single-scene workspaces may omit the manifest.
+
+SRT input supports UTF-8 BOM, CRLF and multiline text. Empty, malformed, overlapping or unordered cues fail explicitly. Duration checks do not establish visual correctness or concatenation order; review the finished video as well.
+
 `auto-motion` is a workflow template that turns an SRT transcript into multiple motion-graphics scenes and stitches them into a vertical video. Provide `transcription.srt`, then run Codex with the instructions in `PROMPT.md`; Codex segments the transcript, calls Claude Code scene by scene, and uses FFmpeg to produce `final.mp4`.
 
 ## Demo

@@ -16,6 +16,17 @@
 
 ## 镜头目录
 
+开始生成前，在根目录写入 `scenes.json`，按时间顺序记录每个镜头的编号及原始字幕时间轴上的起止毫秒整数。区间必须首尾相接，完整覆盖首条字幕开始至末条字幕结束，包括字幕间空白。例如：
+
+```json
+[
+  {"id": "scene-001", "startMs": 2000, "endMs": 3500},
+  {"id": "scene-002", "startMs": 3500, "endMs": 5000}
+]
+```
+
+镜头编号从 `scene-001` 连续递增；`SCENE_DURATION_SECONDS` 必须等于对应区间毫秒差除以 1000。清单与实际镜头目录保持一致。
+
 为每个镜头创建独立目录，建议使用 `scenes/scene-001`、`scenes/scene-002` 这样的命名。目录结构参考 `exampleFolder`，至少包含：
 
 - `.claude/`：放置 hyperframes 相关 skills 或项目指令。
